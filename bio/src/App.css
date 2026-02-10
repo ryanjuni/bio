@@ -1,0 +1,149 @@
+/* Importando as fontes */
+@import url('https://fonts.googleapis.com/css2?family=Mr+Bedfort&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Felipa&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  background-color: #99856a;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Padding responsivo: 5% nas laterais, 40px no topo */
+  padding: 40px 5%; 
+  color: #000;
+  overflow-x: hidden; /* Evita rolagem lateral indesejada */
+}
+
+.welcome {
+  font-family: "Mr Bedfort", cursive;
+  /* clamp: tamanho mínimo 3rem, ideal 15vw, máximo 5rem */
+  font-size: clamp(3rem, 15vw, 5rem); 
+  font-weight: 500;
+  margin-bottom: 20px;
+  letter-spacing: -2px;
+  text-align: center;
+}
+
+.image-frame {
+  /* Largura baseada na largura da tela, mas com limite máximo */
+  width: 65vw; 
+  height: 65vw;
+  max-width: 240px;
+  max-height: 240px;
+  border: 2px solid black;
+  border-radius: 50px;
+  overflow: hidden;
+  margin-bottom: 30px;
+  cursor: pointer;
+}
+
+.image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(20%);
+}
+
+.hidden-input {
+  display: none;
+}
+
+.name-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.name-text {
+  font-family: "Felipa", serif;
+  /* Fonte se ajusta ao tamanho da tela */
+  font-size: clamp(2.5rem, 12vw, 4rem);
+  font-weight: 200;
+  /* Ajustei o letter-spacing para não sobrepor tanto as letras */
+  letter-spacing: -2px; 
+  text-transform: uppercase;
+  line-height: 0.9;
+  text-align: center;
+}
+
+.grid-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  margin-top: 20px;
+}
+
+.grid-links a {
+  font-size: 20px;
+  font-style: italic;
+}
+
+
+.btn-link {
+  border: 2px solid black;
+  border-radius: 50px;
+  padding: 12px 5px;
+  text-align: center;
+  text-decoration: none;
+  color: black;
+  font-size: 11px;
+  font-weight: bold;
+  transition: 0.2s;
+  /* Garante que o texto longo não quebre o botão */
+  white-space: nowrap; 
+}
+
+.btn-link:hover {
+  background-color: black;
+  color: white;
+}
+
+.footer-handle {
+  margin-top: auto; /* Empurra para o fim da tela se houver espaço */
+  padding-top: 40px;
+  padding-bottom: 20px;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 2px;
+}
+
+/* AJUSTES PARA CELULARES MUITO PEQUENOS (Ex: iPhone SE) */
+@media (max-width: 340px) {
+  .grid-links {
+    /* Em telas minúsculas, os botões ficam um embaixo do outro */
+    grid-template-columns: 1fr;
+  }
+  
+  .welcome {
+    font-size: 2.5rem;
+  }
+}
+
+html, body {
+  /* Impede que a tela "pule" ou role lateralmente */
+  overflow-x: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  /* Impede seleção de texto acidental */
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.container {
+  height: 100vh;
+  overflow-y: auto; /* Permite rolar apenas para baixo */
+}
